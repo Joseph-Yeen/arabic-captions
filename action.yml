@@ -1,5 +1,5 @@
 name: "Arabic Captions"
-description: "Burn clean, correctly shaped Arabic captions into a video. Works from your phone: push a video and an .srt, get the captioned video back."
+description: "Burn clean, correctly shaped Arabic captions into a video with FFmpeg. Fixes mixed Arabic/English text order."
 author: "Yeentech"
 branding:
   icon: "type"
