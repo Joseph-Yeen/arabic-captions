@@ -1,0 +1,36 @@
+# Copy this file to .github/workflows/captions.yml in your own repository.
+# Then, from the GitHub app or website on your phone:
+#   1. Upload your video and its .srt into the "input" folder (Add file > Upload files).
+#   2. Open the Actions tab, pick "Arabic captions", tap "Run workflow".
+#   3. When it finishes, download "captioned-video" at the bottom of the run page.
+name: Arabic captions
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video path"
+        default: "input/video.mp4"
+      subtitles:
+        description: "Subtitles path"
+        default: "input/video.srt"
+      options:
+        description: "Style options (optional)"
+        default: "--font tajawal --look outline"
+
+jobs:
+  burn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Joseph-Yeen/arabic-captions@v0.1.0
+        with:
+          video: ${{ inputs.video }}
+          subtitles: ${{ inputs.subtitles }}
+          output: captions-out/video-ar.mp4
+          args: ${{ inputs.options }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captioned-video
+          path: captions-out/video-ar.mp4
