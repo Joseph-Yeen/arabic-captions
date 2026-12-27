@@ -89,7 +89,7 @@ No computer? Let GitHub render the video for you.
 Or call the action from your own workflow:
 
 ```yaml
-- uses: Joseph-Yeen/arabic-captions@v0.1.0
+- uses: Joseph-Yeen/arabic-captions@main
   with:
     video: input/video.mp4
     subtitles: input/video.srt
