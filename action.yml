@@ -1,0 +1,53 @@
+name: "Arabic Captions"
+description: "Burn clean, correctly shaped Arabic captions into a video. Works from your phone: push a video and an .srt, get the captioned video back."
+author: "Yeentech"
+branding:
+  icon: "type"
+  color: "green"
+
+inputs:
+  video:
+    description: "Path to the video in your repository"
+    required: true
+  subtitles:
+    description: "Path to the .srt or .vtt file"
+    required: true
+  output:
+    description: "Where to save the captioned video"
+    required: false
+    default: "captions-out/video-ar.mp4"
+  args:
+    description: "Extra arcap options, e.g. --font almarai --look box --cover 0:78%:100%:14%"
+    required: false
+    default: ""
+
+outputs:
+  video:
+    description: "Path to the captioned video"
+    value: ${{ steps.burn.outputs.video }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install FFmpeg
+      shell: bash
+      run: |
+        if ! command -v ffmpeg >/dev/null; then
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+        fi
+    - name: Install arcap
+      shell: bash
+      run: python3 -m pip install --quiet "${{ github.action_path }}"
+    - name: Burn captions
+      id: burn
+      shell: bash
+      env:
+        IN_VIDEO: ${{ inputs.video }}
+        IN_SUBS: ${{ inputs.subtitles }}
+        OUT_VIDEO: ${{ inputs.output }}
+        EXTRA_ARGS: ${{ inputs.args }}
+      run: |
+        mkdir -p "$(dirname "$OUT_VIDEO")"
+        set -f  # no wildcard expansion; EXTRA_ARGS is split on spaces on purpose
+        arcap burn "$IN_VIDEO" "$IN_SUBS" -o "$OUT_VIDEO" $EXTRA_ARGS
+        echo "video=$OUT_VIDEO" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-captions"
+version = "0.1.0"
+description = "Burn clean, correctly shaped Arabic captions into videos with FFmpeg. Fixes broken letters and mixed Arabic/English order."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Yeentech", email = "support@atteqni.com" }]
+keywords = ["arabic", "subtitles", "captions", "ffmpeg", "srt", "rtl", "reels", "video"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Arabic",
+  "Topic :: Multimedia :: Video",
+  "Environment :: Console",
+]
+dependencies = []
+
+[project.scripts]
+arcap = "arabic_captions.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Joseph-Yeen/arabic-captions"
+Issues = "https://github.com/Joseph-Yeen/arabic-captions/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+arabic_captions = ["fonts/*.ttf", "fonts/*.txt"]
