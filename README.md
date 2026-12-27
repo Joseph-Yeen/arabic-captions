@@ -1,15 +1,30 @@
 # arabic-captions
 
 **Burn clean, correctly shaped Arabic captions into any video, with one command.**
+Free, open source (MIT), no Python dependencies, and it runs from your phone.
 
 [![tests](https://github.com/Joseph-Yeen/arabic-captions/actions/workflows/tests.yml/badge.svg)](https://github.com/Joseph-Yeen/arabic-captions/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Joseph-Yeen/arabic-captions?style=social)](https://github.com/Joseph-Yeen/arabic-captions/stargazers)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?logo=githubsponsors)](https://github.com/sponsors/Joseph-Yeen)
+
+**English** · [العربية](README.ar.md)
+
+![Basic text tools break Arabic letters, plain FFmpeg puts WhatsApp on the wrong side, arcap gets both right](docs/before-after.png)
 
 Most tools that put text on video break Arabic: the letters come out disconnected, or a line
 that starts with an English word (`WhatsApp`, `iPhone`, `Android 16`) is printed in the wrong
-order, with the `!` on the wrong side. `arcap` fixes that and gives you reel-ready captions.
+order, with the `!` on the wrong side. `arcap` fixes both and gives you reel-ready captions.
 
-![Plain ffmpeg puts WhatsApp on the wrong side; arcap keeps the right-to-left order](docs/before-after.png)
+**Made for** Arabic content creators, news and tech pages, translators and anyone who subtitles
+reels, shorts or YouTube videos in Arabic (Persian and Urdu should work too, testers welcome).
+
+```bash
+pip install git+https://github.com/Joseph-Yeen/arabic-captions
+arcap burn video.mp4 arabic.srt        # saves video-ar.mp4
+```
+
+If it saves you time, a ⭐ star helps other creators find it.
 
 ## What it does
 
@@ -114,10 +129,17 @@ automatic transcription with Whisper, and Persian/Urdu testing. Run the tests wi
 python -m unittest discover -s tests -v
 ```
 
-## Support
+## Support the project
 
-If this tool saves you time, you can support its development through
-[GitHub Sponsors](https://github.com/sponsors/Joseph-Yeen). Questions: support@atteqni.com
+`arcap` is free and stays free. If it saves you time or money, you can help keep it going:
+
+- ⭐ **Star the repo** so more Arabic creators find it
+- 💚 **[Become a sponsor](https://github.com/sponsors/Joseph-Yeen)**: sponsorship pays for the
+  time spent on the next features (word-by-word highlight for reels, automatic transcription,
+  more fonts) and on answering issues
+- 🐞 **[Report a bug](https://github.com/Joseph-Yeen/arabic-captions/issues)** or share a video where the captions came out wrong
+
+Questions: support@atteqni.com
 
 ## License
 
@@ -130,28 +152,7 @@ MIT for the code. The bundled fonts keep their own SIL Open Font License 1.1
 
 ## بالعربية
 
-**أداة مجانية ومفتوحة المصدر لإضافة ترجمة عربية واضحة على الفيديو بأمر واحد.**
-
-أغلب الأدوات تُظهر الحروف العربية مقطعة، أو تقلب ترتيب السطر إذا بدأ بكلمة إنجليزية مثل
-WhatsApp أو Android. هذه الأداة تحل المشكلتين، وتجعل الترجمة جاهزة للريلز.
-
-- حروف متصلة وترتيب صحيح من اليمين إلى اليسار، حتى مع الكلمات الإنجليزية والأرقام
-- إخفاء الترجمة الإنجليزية القديمة (تمويه أو تغطية) ووضع العربية مكانها
-- أربعة خطوط عربية مجانية مضمّنة: تجوال، المراعي، أميري، لاله‌زار
-- فحص ملف الترجمة (السرعة، طول السطر، التداخل) وتصحيحه قبل رفعه إلى يوتيوب أو فيسبوك
-- تعمل من الهاتف عبر GitHub Actions بدون حاسوب
-
-مثال:
-
-</div>
-
-```bash
-arcap burn video.mp4 arabic.srt --font tajawal --cover 0:78%:100%:12%
-```
-
-<div dir="rtl">
-
-إذا أفادتك الأداة، يمكنك دعم تطويرها عبر
-[GitHub Sponsors](https://github.com/sponsors/Joseph-Yeen).
+أداة مجانية ومفتوحة المصدر لإضافة ترجمة عربية واضحة على الفيديو بأمر واحد.
+اقرأ الشرح الكامل بالعربية في [README.ar.md](README.ar.md).
 
 </div>
