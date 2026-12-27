@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: Joseph-Yeen/arabic-captions@v0.1.0
+      - uses: Joseph-Yeen/arabic-captions@main
         with:
           video: ${{ inputs.video }}
           subtitles: ${{ inputs.subtitles }}
