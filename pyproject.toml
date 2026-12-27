@@ -7,7 +7,7 @@ name = "arabic-captions"
 version = "0.1.0"
 description = "Burn clean, correctly shaped Arabic captions into videos with FFmpeg. Fixes broken letters and mixed Arabic/English order."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Yeentech", email = "support@atteqni.com" }]
 keywords = ["arabic", "subtitles", "captions", "ffmpeg", "srt", "rtl", "reels", "video"]

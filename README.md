@@ -29,7 +29,7 @@ order, with the `!` on the wrong side. `arcap` fixes that and gives you reel-rea
 
 ## Install
 
-You need Python 3.9+ and FFmpeg built with libass (the standard FFmpeg packages on Linux,
+You need Python 3.10+ and FFmpeg built with libass (the standard FFmpeg packages on Linux,
 macOS Homebrew and Windows builds from gyan.dev all have it).
 
 ```bash
